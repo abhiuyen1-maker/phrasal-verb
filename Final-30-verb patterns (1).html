@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vocab & Phrasal Verb Quiz | Burgundy Ivory Edition</title>
+  <style>
+    :root{
+      --bg:#e8dccb;
+      --bg-2:#d8c2a7;
+      --panel:#f4eee8;
+      --panel-2:#efe5d6;
+      --line:#c9b39c;
+      --line-2:#d7c3ae;
+      --text:#3a2b24;
+      --muted:#6d5b4f;
+      --primary:#4a2a22;
+      --primary-2:#6a4031;
+      --gold:#b99372;
+      --gold-soft:#dfc8af;
+      --good:#4f6b4a;
+      --good-bg:#edf2e8;
+      --bad:#8a564b;
+      --bad-bg:#f7ece8;
+      --skip:#8f744d;
+      --skip-bg:#f3ead8;
+      --shadow:0 10px 24px rgba(74,42,34,.08);
+      --radius-xl:24px;
+      --radius-lg:18px;
+      --radius-md:14px;
+      --tap:48px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0) 22%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      min-height:100vh;
+      line-height:1.58;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0; pointer-events:none; opacity:.16; z-index:0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    }
+    .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 22px 56px}
+
+    .hero{
+      background:linear-gradient(90deg,var(--primary) 0%, var(--primary-2) 100%);
+      color:#f8f2ea;
+      border-radius:20px 20px 0 0;
+      padding:24px 28px 20px;
+      box-shadow:none;
+      position:relative;
+      overflow:hidden;
+      min-height:86px;
+      border:1px solid #5c392d;
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:auto 0 0 0; height:1px;
+      background:rgba(255,255,255,.08);
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;
+      padding:0;border-radius:0;border:none;
+      font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f0e2d1;
+    }
+    .title{font-size:clamp(26px,4vw,36px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-bottom:0}
+    .subtitle{display:none}
+
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:24px;align-items:start}
+    .hero-note{display:none}
+
+
+    .stack{display:grid;gap:0;margin-top:0}
+    .card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:0 0 var(--radius-xl) var(--radius-xl);
+      box-shadow:none;
+    }
+    .panel{padding:18px 22px}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .space{justify-content:space-between}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .stat{
+      background:linear-gradient(180deg,#efe4d3 0%, #ead8c1 100%);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:16px 16px;
+      min-width:0;
+      position:relative;
+    }
+    .stat .k{font-size:28px;font-weight:800;color:var(--primary);line-height:1}
+    .stat .v{margin-top:6px;font-size:12px;color:var(--muted);font-weight:700}
+
+    .badge,.mini-badge{
+      display:inline-flex;align-items:center;gap:6px;
+      border-radius:999px;border:1px solid var(--line);
+      background:#f0e4d2;color:var(--primary);font-weight:700;
+    }
+    .badge{padding:9px 12px;font-size:13px}
+    .mini-badge{padding:5px 9px;font-size:11px}
+
+    .controls{display:flex;gap:10px;flex-wrap:wrap}
+    button{
+      border:none;cursor:pointer;font:inherit;font-weight:600;min-height:var(--tap);
+      border-radius:12px;padding:12px 14px;transition:.16s ease;
+    }
+    button:active{transform:translateY(1px)}
+    .btn-primary{background:var(--primary);color:#fff8f0}
+    .btn-secondary{background:#ead8bf;color:var(--primary);border:1px solid var(--line)}
+    .btn-ghost{background:#f5ede2;color:var(--primary);border:1px solid var(--line)}
+    .btn-danger{background:#7d4c41;color:#fff8f1}
+    button[disabled]{opacity:.55;cursor:not-allowed}
+
+    .progress-wrap{display:grid;gap:9px}
+    .progress-bar{width:100%;height:14px;background:#e7d5bf;border-radius:999px;border:1px solid #ccb39a;overflow:hidden}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#b78f67 0%, #d5ba9a 48%, #cfa57d 48%, #cfa57d 100%);transition:width .25s ease}
+    .legend{display:flex;gap:8px;flex-wrap:wrap}
+
+    .status-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px}
+    .nav-dot{
+      min-width:40px;min-height:40px;padding:8px;border-radius:12px;border:1px solid var(--line);
+      background:#f7f0e7;color:var(--primary);font-size:13px;font-weight:800;
+    }
+    .nav-dot.current{outline:3px solid rgba(74,42,34,.10);background:#efe3d3}
+    .nav-dot.answered{background:#e9dac7}
+    .nav-dot.correct{background:var(--good-bg);border-color:#b8c7b2;color:var(--good)}
+    .nav-dot.incorrect{background:var(--bad-bg);border-color:#dfc0b8;color:var(--bad)}
+    .nav-dot.skipped{background:var(--skip-bg);border-color:#ead79f;color:var(--skip)}
+
+    .quiz-shell{padding:22px 22px 24px; background:linear-gradient(180deg,#f7f0e7 0%, #f4eee8 100%)}
+    .q-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .q-number{font-size:24px;color:var(--primary);font-weight:800;line-height:1.1}
+    .q-topic{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+    .qstem{
+      margin-top:14px;
+      font-size:clamp(20px,3vw,30px);
+      line-height:1.42;
+      font-weight:700;
+      color:#2f211b;
+      max-width:900px;
+    }
+    .q-guide{
+      display:none;
+    }
+    .options{display:grid;gap:12px;margin-top:18px}
+    .option{
+      width:100%;text-align:left;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,#f5eee4 0%, #efe3d2 100%);
+      border-radius:12px;padding:15px 16px;
+      display:flex;align-items:flex-start;gap:12px;
+    }
+    .option:hover{background:#f2e8da;border-color:#bfa286}
+    .option-letter{display:none}
+    .option-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.55;letter-spacing:.01em}
+    .option.selected:not(.correct):not(.incorrect){outline:2px solid rgba(74,42,34,.12)}
+    .option.correct{background:var(--good-bg);border-color:#b8c7b2;color:var(--good)}
+    .option.incorrect{background:var(--bad-bg);border-color:#dfc0b8;color:var(--bad)}
+
+    .feedback{display:none;margin-top:14px;padding:16px;border-radius:18px;border:1px solid var(--line-2);background:#f2e8da}
+    .feedback.show{display:block}
+    .feedback h3{font-size:16px;color:var(--primary);margin-bottom:8px;font-weight:700}
+    .feedback .line{margin-top:8px;color:#4a322c}
+    .feedback .vi{color:#7a2234;font-weight:600}
+    .feedback .answer-chip{
+      display:inline-flex;align-items:center;gap:8px;
+      margin-top:6px;padding:8px 12px;border-radius:999px;background:#eadbc6;border:1px solid #ccb49a;color:var(--primary);font-weight:600;
+    }
+    .feedback.correct-box{background:linear-gradient(180deg,#eff4ea 0%, #e8efe1 100%);border-color:#c9d5c1}
+    .feedback.incorrect-box{background:linear-gradient(180deg,#f8efec 0%, #f4e6e1 100%);border-color:#ddc2bb}
+
+    .bottom-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .bottom-nav > *{flex:1 1 180px}
+
+    .review{display:none}
+    .review.show{display:block}
+    .scorebox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .score-tile{padding:14px;border-radius:18px;background:#fff9ef;border:1px solid var(--line)}
+    .score-tile strong{display:block;font-size:28px;color:var(--primary)}
+    .score-tile span{display:block;margin-top:4px;color:var(--muted);font-weight:800;font-size:12px}
+    .review-list{display:grid;gap:12px;margin-top:16px}
+    .review-item{padding:16px;border-radius:18px;border:1px solid var(--line);background:#fffdf9}
+    .review-item.correct{background:var(--good-bg);border-color:#b9dfc8}
+    .review-item.incorrect{background:var(--bad-bg);border-color:#efbcc4}
+    .review-item.skipped{background:var(--skip-bg);border-color:#ead79f}
+    .review-q{font-weight:700;color:var(--primary);margin-bottom:8px}
+    .review-answer{margin-top:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.72);border:1px dashed rgba(0,0,0,.08)}
+
+    .explain-grid{display:grid;gap:12px;margin-top:10px}
+    .ex-block{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:14px;padding:12px}
+    .ex-title{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);margin-bottom:8px}
+    .ex-options{display:grid;gap:8px}
+    .ex-option{border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:10px 12px;background:#fffdfa}
+    .ex-option.is-correct{background:var(--good-bg);border-color:#b9dfc8}
+    .ex-option.is-wrong{background:var(--bad-bg);border-color:#efbcc4}
+    .ex-note{font-size:14px;line-height:1.5;color:var(--text)}
+    .ex-note strong{color:var(--primary)}
+    .small{font-size:13px;color:var(--muted)}
+    .footer{margin-top:10px;text-align:center;font-size:12px;color:var(--muted)}
+    .q-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:2px}
+    .timer-chip{padding:10px 14px;font-size:14px;font-weight:700;background:#eadbc5;border-color:#c9b094;min-width:124px;justify-content:center}
+    .timer-chip.is-off{background:#f2eadf;color:var(--muted)}
+    .timer-chip.is-danger{background:#f7e6df;color:var(--bad);border-color:#d8b4aa}
+    .option{position:relative;overflow:hidden}
+    .option.correct::after,.option.incorrect::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+    .option.correct::after{background:var(--good)}
+    .option.incorrect::after{background:var(--bad)}
+
+    @media (max-width:860px){
+      .stats,.scorebox{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hero-grid{grid-template-columns:1fr;gap:10px}
+      .hero-note{justify-self:start;max-width:100%}
+    }
+    @media (max-width:680px){
+      .wrap{padding:12px 12px 44px}
+      .hero{padding:20px 16px 18px;border-radius:24px}
+      .card{border-radius:22px}
+      .quiz-shell{padding:14px}
+      .option-text{font-size:15px}
+      .bottom-nav > *{flex:1 1 100%}
+      .stats,.scorebox{grid-template-columns:1fr 1fr;gap:10px}
+      .controls button{flex:1 1 140px}
+    }
+  
+    /* White study mode for the working area: cleaner, less visually busy */
+    .stack > section.card.panel:nth-of-type(1),
+    .stack > section.card.panel:nth-of-type(2),
+    .stack > section.card.panel:nth-of-type(3){
+      background:linear-gradient(180deg,#fffdfa 0%, #f8f3ec 100%);
+      border-color:#dbcab7;
+    }
+    .stack > section.card.panel:nth-of-type(1) .stat,
+    .stack > section.card.panel:nth-of-type(2) .badge,
+    .stack > section.card.panel:nth-of-type(2) .mini-badge,
+    .stack > section.card.panel:nth-of-type(3) .nav-dot{
+      background:#fffdf9;
+    }
+    .stack > section.card.panel:nth-of-type(1) .stat{
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+    }
+    .stack > section.card.panel:nth-of-type(2) .badge,
+    .stack > section.card.panel:nth-of-type(2) .mini-badge{
+      border-color:#d9c7b3;
+    }
+    .stack > section.card.panel:nth-of-type(3) .nav-dot.current{background:#f6efe7}
+    .stack > section.card.panel:nth-of-type(3) .nav-dot.answered{background:#f4ece2}
+
+    #quizMount{
+      position:relative;
+      background:linear-gradient(180deg,#fffdfa 0%, #f7f2ea 100%);
+      border-color:#d7c7b5;
+    }
+    #quizMount::before{
+      content:"";
+      position:absolute;left:0;right:0;top:0;height:10px;
+      background:linear-gradient(90deg,#d4b291 0%, #e2c7ab 18%, #f3e7d9 52%, #fbf6ef 100%);
+      border-radius:12px 12px 0 0;
+      opacity:.92;
+    }
+    #quizMount .q-top{padding-top:16px}
+    .quiz-shell{
+      background:linear-gradient(180deg,#fffdfa 0%, #f8f3ec 100%);
+    }
+    .qstem{
+      color:#31231d;
+    }
+    .option{
+      background:linear-gradient(180deg,#fffdfa 0%, #f8f2ea 100%);
+      border-color:#dac8b4;
+      box-shadow:0 1px 0 rgba(255,255,255,.6) inset;
+    }
+    .option:hover{
+      background:#f8f1e8;
+      border-color:#cdb398;
+    }
+    .option.selected:not(.correct):not(.incorrect){
+      background:#f7efe6;
+    }
+    .feedback{
+      background:#fff9f2;
+      border-color:#ddd0c0;
+    }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">classroom infographic worksheet</div>
+          <h1 class="title">VOCAB &amp; PHRASAL VERB QUIZ</h1>
+        </div>
+        
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="card panel">
+        <div class="stats">
+          <div class="stat"><div class="k" id="scoreNow">0</div><div class="v">câu đúng hiện tại</div></div>
+          <div class="stat"><div class="k" id="doneNow">0</div><div class="v">câu đã xử lý</div></div>
+          <div class="stat"><div class="k" id="remainNow">30</div><div class="v">câu còn lại</div></div>
+          <div class="stat"><div class="k" id="currentNow">1</div><div class="v">câu hiện tại</div></div>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="row space">
+          <div class="row">
+            <span class="badge">Tổng câu: <strong id="totalQuestions">30</strong></span>
+            <span class="badge">Timer: <strong id="timerModeText">ON</strong></span>
+            <span class="badge">Trạng thái: <strong id="statusText">Đang làm</strong></span>
+          </div>
+          <div class="controls">
+            <button class="btn-secondary" id="toggleTimerBtn">Timer: ON</button>
+            <button class="btn-primary" id="submitTop">Submit anytime</button>
+            <button class="btn-danger" id="resetTop">Làm lại</button>
+          </div>
+        </div>
+        <div class="progress-wrap" style="margin-top:12px">
+          <div class="row space small">
+            <span>Tiến độ: <strong id="completedText">0/30</strong></span>
+            <span>Đúng: <strong id="correctText">0</strong></span>
+            <span>Skipped: <strong id="skippedText">0</strong></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="legend small">
+            <span class="mini-badge">unanswered</span>
+            <span class="mini-badge" style="background:#faf0df">answered</span>
+            <span class="mini-badge" style="background:var(--good-bg);color:var(--good)">correct</span>
+            <span class="mini-badge" style="background:var(--bad-bg);color:var(--bad)">incorrect</span>
+            <span class="mini-badge" style="background:var(--skip-bg);color:var(--skip)">skipped</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="status-grid" id="questionNav" style="margin-top:12px"></div>
+      </section>
+
+      <main id="quizMount" class="card quiz-shell"></main>
+
+      <section id="reviewSection" class="review">
+        <div class="card panel">
+          <div class="row space" style="margin-bottom:12px">
+            <div>
+              <h2 style="margin:0;color:var(--primary);font-size:28px;line-height:1.1">Final review</h2>
+              <p class="small" style="margin-top:6px">Tổng kết toàn bộ bài làm theo format gọn, dễ soát lại.</p>
+            </div>
+            <button class="btn-primary" id="backToQuizBtn">Quay lại quiz</button>
+          </div>
+          <div class="scorebox">
+            <div class="score-tile"><strong id="finalCorrect">0</strong><span>câu đúng</span></div>
+            <div class="score-tile"><strong id="finalWrong">0</strong><span>câu sai</span></div>
+            <div class="score-tile"><strong id="finalSkipped">0</strong><span>câu skipped</span></div>
+            <div class="score-tile"><strong id="finalPercent">0%</strong><span>độ chính xác</span></div>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+      </section>
+
+      
+    </div>
+  </div>
+
+<script>
+
+const explanationBank = [
+  {
+    optionNotes:[
+      'carry out = thực hiện',
+      'call off = hủy bỏ',
+      'bring up = đề cập / nuôi dạy',
+      'look after = chăm sóc'
+    ],
+    rationale:'Choose B: “call off the picnic” is the natural phrasal verb for cancelling an event because of bad weather.',
+    viRationale:'Chọn B vì “call off the picnic” là cụm tự nhiên để diễn tả việc hủy một buổi dã ngoại.',
+    fullSentence:'We decided to call off the picnic because of the heavy rain.',
+    viSentence:'Chúng tôi quyết định hủy buổi dã ngoại vì mưa lớn.'
+  },
+  {
+    optionNotes:[
+      'do = làm',
+      'take = lấy / thực hiện',
+      'set = thiết lập / nêu',
+      'make = làm / tạo ra'
+    ],
+    rationale:'Choose C: the fixed collocation is “set a good example”.',
+    viRationale:'Chọn C vì collocation cố định là “set a good example”.',
+    fullSentence:'Parents should set a good example for their children.',
+    viSentence:'Cha mẹ nên nêu một tấm gương tốt cho con cái của mình.'
+  },
+  {
+    optionNotes:[
+      'lead = dẫn dắt / sống',
+      'live = sống',
+      'make = tạo ra',
+      'do = làm'
+    ],
+    rationale:'Choose A: “lead an independent life” is the standard expression, not “live an independent life” in this exam-style collocation item.',
+    viRationale:'Chọn A vì “lead an independent life” là cụm chuẩn trong dạng bài collocation này.',
+    fullSentence:'Despite many difficulties, she tried to lead an independent life.',
+    viSentence:'Mặc dù gặp nhiều khó khăn, cô ấy vẫn cố gắng sống một cuộc sống độc lập.'
+  },
+  {
+    optionNotes:[
+      'look forward to = mong chờ',
+      'look after = chăm sóc',
+      'look up = tra cứu / khởi sắc',
+      'look for = tìm kiếm'
+    ],
+    rationale:'Choose A: “look forward to + V-ing” means eagerly expect something.',
+    viRationale:'Chọn A vì “look forward to + V-ing” có nghĩa là mong chờ điều gì đó.',
+    fullSentence:"I'm really looking forward to seeing my old friends again.",
+    viSentence:'Tôi thực sự rất mong được gặp lại những người bạn cũ của mình.'
+  },
+  {
+    optionNotes:[
+      'lose = giảm / mất',
+      'loss = sự mất mát',
+      'lost = đã mất',
+      'losing = đang mất / việc mất'
+    ],
+    rationale:'Choose A: after “help you”, we need a bare infinitive, and the collocation is “lose weight”.',
+    viRationale:'Chọn A vì sau “help you” cần động từ nguyên mẫu, và cụm đúng là “lose weight”.',
+    fullSentence:'Regular exercise can help you lose weight.',
+    viSentence:'Tập thể dục đều đặn có thể giúp bạn giảm cân.'
+  },
+  {
+    optionNotes:[
+      'break out = bùng nổ / thoát ra',
+      'drop out = bỏ học / rút lui',
+      'run out = hết',
+      'come out = xuất hiện / được phát hành'
+    ],
+    rationale:'Choose B: “drop out of school” means leave school before finishing.',
+    viRationale:'Chọn B vì “drop out of school” nghĩa là bỏ học giữa chừng.',
+    fullSentence:'He decided to drop out of school and started working.',
+    viSentence:'Anh ấy quyết định bỏ học và bắt đầu đi làm.'
+  },
+  {
+    optionNotes:[
+      'run out of = hết / cạn',
+      'run away = bỏ chạy',
+      'run into = tình cờ gặp / đâm vào',
+      'run over = cán qua / xem lướt'
+    ],
+    rationale:'Choose A: “run out of milk” means have no milk left.',
+    viRationale:'Chọn A vì “run out of milk” nghĩa là đã hết sữa.',
+    fullSentence:"We've run out of milk. Could you buy some more?",
+    viSentence:'Chúng ta hết sữa rồi. Bạn có thể mua thêm không?'
+  },
+  {
+    optionNotes:[
+      'do a decision = sai collocation',
+      'make a decision = đưa ra quyết định',
+      'take a decision = có thể có trong BrE nhưng không phải đáp án mục tiêu ở đây',
+      'have a decision = không tự nhiên'
+    ],
+    rationale:'Choose B: the expected fixed collocation is “make a decision”.',
+    viRationale:'Chọn B vì collocation mục tiêu của bài là “make a decision”.',
+    fullSentence:'She made a decision after careful thought.',
+    viSentence:'Cô ấy đã đưa ra quyết định sau khi suy nghĩ cẩn thận.'
+  },
+  {
+    optionNotes:[
+      'take precautions = đề phòng',
+      'make precautions = sai collocation',
+      'do precautions = sai collocation',
+      'get precautions = không tự nhiên'
+    ],
+    rationale:'Choose A: the correct collocation is “take precautions”.',
+    viRationale:'Chọn A vì cụm đúng là “take precautions”.',
+    fullSentence:'You should always take precautions when traveling.',
+    viSentence:'Bạn nên luôn đề phòng khi đi du lịch.'
+  },
+  {
+    optionNotes:[
+      'play a role = đóng vai trò',
+      'make a role = sai collocation',
+      'have a role = có vai trò nhưng không khớp cấu trúc mục tiêu',
+      'do a role = sai collocation'
+    ],
+    rationale:'Choose A: we say “play a positive role in doing something”.',
+    viRationale:'Chọn A vì ta nói “play a positive role in doing something”.',
+    fullSentence:'The new movie plays a positive role in changing public opinion.',
+    viSentence:'Bộ phim mới đóng một vai trò tích cực trong việc thay đổi dư luận.'
+  },
+  {
+    optionNotes:[
+      'put up with = chịu đựng',
+      'get on with = hòa hợp / tiếp tục',
+      'come up with = nghĩ ra',
+      'face up to = đối mặt với'
+    ],
+    rationale:'Choose A: the sentence needs the meaning “tolerate”.',
+    viRationale:'Chọn A vì câu này cần nghĩa “chịu đựng”.',
+    fullSentence:"I can't put up with his rude behavior any longer.",
+    viSentence:'Tôi không thể chịu đựng thái độ thô lỗ của anh ấy thêm nữa.'
+  },
+  {
+    optionNotes:[
+      'call off = hủy',
+      'put off = hoãn',
+      'take off = cởi ra / cất cánh',
+      'turn off = tắt'
+    ],
+    rationale:'Choose B: “until next week” signals postponement, so “put off” is correct.',
+    viRationale:'Chọn B vì “until next week” cho thấy ý nghĩa hoãn lại, nên “put off” là đúng.',
+    fullSentence:'They had to put off the meeting until next week.',
+    viSentence:'Họ phải hoãn cuộc họp đến tuần sau.'
+  },
+  {
+    optionNotes:[
+      'lose weight = giảm cân',
+      'gain weight = tăng cân',
+      'drop weight = không tự nhiên trong ngữ cảnh này',
+      'take weight = sai nghĩa'
+    ],
+    rationale:'Choose B: the sentence describes an increase in weight, so the correct collocation is “gain weight”.',
+    viRationale:'Chọn B vì câu diễn tả việc tăng cân, nên collocation đúng là “gain weight”.',
+    fullSentence:'She gained a lot of weight during the pandemic.',
+    viSentence:'Cô ấy đã tăng rất nhiều cân trong thời kỳ đại dịch.'
+  },
+  {
+    optionNotes:[
+      'take pride in = tự hào về',
+      'make pride = sai collocation',
+      'do pride = sai collocation',
+      'give pride = không tự nhiên'
+    ],
+    rationale:'Choose A: the fixed expression is “take pride in”.',
+    viRationale:'Chọn A vì thành ngữ cố định là “take pride in”.',
+    fullSentence:'He always takes pride in his work.',
+    viSentence:'Anh ấy luôn tự hào về công việc của mình.'
+  },
+  {
+    optionNotes:[
+      'start a relationship = bắt đầu mối quan hệ',
+      'begin a relationship = có thể dùng nhưng không phải đáp án mục tiêu của set này',
+      'open a relationship = sai nghĩa',
+      'make a relationship = không tự nhiên'
+    ],
+    rationale:'Choose A: the intended collocation here is “start a relationship”.',
+    viRationale:'Chọn A vì collocation mục tiêu ở đây là “start a relationship”.',
+    fullSentence:'They finally started a relationship after years of friendship.',
+    viSentence:'Cuối cùng họ cũng bắt đầu một mối quan hệ sau nhiều năm làm bạn.'
+  },
+  {
+    optionNotes:[
+      'look up = tra cứu',
+      'look after = chăm sóc',
+      'bring up = nêu ra / nuôi dạy',
+      'call off = hủy bỏ'
+    ],
+    rationale:'Choose A: “look it up in a dictionary” means search for the meaning of a word.',
+    viRationale:'Chọn A vì “look it up in a dictionary” nghĩa là tra một từ trong từ điển.',
+    fullSentence:"If you don't know the word, you can look it up in a dictionary.",
+    viSentence:'Nếu bạn không biết từ đó, bạn có thể tra nó trong từ điển.'
+  },
+  {
+    optionNotes:[
+      'break out = bùng nổ',
+      'break up = chia tay / tan rã',
+      'break down = hỏng / suy sụp',
+      'break into = đột nhập'
+    ],
+    rationale:'Choose A: wars, fires, and epidemics “break out”.',
+    viRationale:'Chọn A vì chiến tranh, hỏa hoạn hay dịch bệnh thường đi với “break out”.',
+    fullSentence:'The war broke out in 1939.',
+    viSentence:'Chiến tranh bùng nổ vào năm 1939.'
+  },
+  {
+    optionNotes:[
+      'help out = giúp đỡ',
+      'give up = từ bỏ',
+      'turn down = từ chối',
+      'get along = hòa hợp'
+    ],
+    rationale:'Choose A: “help me out with my homework” means give me practical help.',
+    viRationale:'Chọn A vì “help me out with my homework” nghĩa là giúp tôi làm bài tập.',
+    fullSentence:'Can you help me out with my homework?',
+    viSentence:'Bạn có thể giúp tôi làm bài tập về nhà không?'
+  },
+  {
+    optionNotes:[
+      'change one’s mind = đổi ý',
+      'make one’s mind = sai, phải là make up one’s mind',
+      'do one’s mind = sai',
+      'take one’s mind = sai'
+    ],
+    rationale:'Choose A: the correct expression is “change her mind”.',
+    viRationale:'Chọn A vì cụm đúng là “change her mind”.',
+    fullSentence:'She changed her mind about studying abroad.',
+    viSentence:'Cô ấy đã đổi ý về việc đi du học.'
+  },
+  {
+    optionNotes:[
+      'at a loss = bối rối, không biết nói gì',
+      'in a loss = sai giới từ',
+      'on a loss = sai giới từ',
+      'of a loss = sai giới từ'
+    ],
+    rationale:'Choose A: the idiom is “at a loss for words”.',
+    viRationale:'Chọn A vì thành ngữ đúng là “at a loss for words”.',
+    fullSentence:'He was completely at a loss for words.',
+    viSentence:'Anh ấy hoàn toàn không biết nói gì.'
+  },
+  {
+    optionNotes:[
+      'meet deadlines = kịp hạn',
+      'miss deadlines = lỡ hạn',
+      'take deadlines = sai collocation',
+      'do deadlines = sai collocation'
+    ],
+    rationale:'Choose B: poor planning causes students to “miss deadlines”, not meet them.',
+    viRationale:'Chọn B vì lập kế hoạch kém khiến học sinh bị lỡ hạn chót chứ không phải kịp hạn.',
+    fullSentence:'Many students miss deadlines because of poor planning.',
+    viSentence:'Nhiều học sinh bị lỡ hạn chót vì lập kế hoạch kém.'
+  },
+  {
+    optionNotes:[
+      'make an effort = nỗ lực',
+      'do an effort = sai collocation',
+      'take an effort = không tự nhiên',
+      'give an effort = sai collocation'
+    ],
+    rationale:'Choose A: the fixed collocation is “make an effort”.',
+    viRationale:'Chọn A vì collocation cố định là “make an effort”.',
+    fullSentence:'She always makes an effort to help her friends.',
+    viSentence:'Cô ấy luôn nỗ lực giúp đỡ bạn bè của mình.'
+  },
+  {
+    optionNotes:[
+      'get into conflict = rơi vào mâu thuẫn',
+      'go into conflict = không tự nhiên ở đây',
+      'come into conflict = có thể dùng ở văn phong khác nhưng không phải đáp án mục tiêu',
+      'fall into conflict = ít dùng'
+    ],
+    rationale:'Choose A: this set targets the common phrase “get into conflict with”.',
+    viRationale:'Chọn A vì bài này nhắm vào cụm quen thuộc “get into conflict with”.',
+    fullSentence:'Teenagers sometimes get into conflict with their parents.',
+    viSentence:'Thanh thiếu niên đôi khi xảy ra mâu thuẫn với cha mẹ.'
+  },
+  {
+    optionNotes:[
+      'confidence = sự tự tin / tin tưởng',
+      'trust = sự tin cậy',
+      'belief = niềm tin',
+      'reliance = sự phụ thuộc'
+    ],
+    rationale:'Choose A: the natural collocation is “have confidence in yourself”.',
+    viRationale:'Chọn A vì cụm tự nhiên là “have confidence in yourself”.',
+    fullSentence:'You need to have confidence in yourself to succeed.',
+    viSentence:'Bạn cần có sự tự tin vào bản thân để thành công.'
+  },
+  {
+    optionNotes:[
+      'footsteps = bước chân; follow in someone’s footsteps = nối nghiệp',
+      'path = con đường',
+      'way = cách / lối',
+      'steps = các bước'
+    ],
+    rationale:'Choose A: the idiom is “follow in his father’s footsteps”.',
+    viRationale:'Chọn A vì thành ngữ đúng là “follow in his father’s footsteps”.',
+    fullSentence:"He decided to follow in his father's footsteps and become a doctor.",
+    viSentence:'Anh ấy quyết định nối nghiệp cha mình và trở thành bác sĩ.'
+  },
+  {
+    optionNotes:[
+      'make a contribution = đóng góp',
+      'do a contribution = sai collocation',
+      'take a contribution = không tự nhiên',
+      'give a contribution = ít dùng hơn và không phải đáp án mục tiêu'
+    ],
+    rationale:'Choose A: the correct collocation is “make a contribution to”.',
+    viRationale:'Chọn A vì collocation đúng là “make a contribution to”.',
+    fullSentence:'We should make a contribution to protecting the environment.',
+    viSentence:'Chúng ta nên đóng góp vào việc bảo vệ môi trường.'
+  },
+  {
+    optionNotes:[
+      'bring up = nuôi nấng / dạy dỗ',
+      'grow up = lớn lên',
+      'raise up = không tự nhiên ở đây',
+      'look up = ngước nhìn / tra cứu'
+    ],
+    rationale:'Choose A: “bring up three children” means raise and educate them.',
+    viRationale:'Chọn A vì “bring up three children” nghĩa là nuôi nấng và dạy dỗ ba đứa con.',
+    fullSentence:'She brought up three children all by herself.',
+    viSentence:'Cô ấy một mình nuôi nấng ba đứa con.'
+  },
+  {
+    optionNotes:[
+      'turn down = từ chối',
+      'put down = đặt xuống / chê bai',
+      'call down = quở trách',
+      'break down = hỏng / suy sụp'
+    ],
+    rationale:'Choose A: committees “turn down” proposals when they reject them.',
+    viRationale:'Chọn A vì khi một ủy ban bác bỏ đề xuất, ta dùng “turn down”.',
+    fullSentence:'The proposal was turned down by the committee.',
+    viSentence:'Đề xuất đó đã bị ủy ban bác bỏ.'
+  },
+  {
+    optionNotes:[
+      'come across = tình cờ gặp / bắt gặp',
+      'go across = đi qua',
+      'run across = có thể dùng nhưng không phải đáp án mục tiêu ở đây',
+      'look across = nhìn qua'
+    ],
+    rationale:'Choose A: “come across” means find something by chance.',
+    viRationale:'Chọn A vì “come across” nghĩa là tình cờ bắt gặp thứ gì đó.',
+    fullSentence:'I came across an old photo album while cleaning.',
+    viSentence:'Tôi tình cờ bắt gặp một cuốn album ảnh cũ khi đang dọn dẹp.'
+  },
+  {
+    optionNotes:[
+      'get along with = hòa hợp với',
+      'go along with = đồng ý với',
+      'come along with = không tự nhiên',
+      'do along with = sai cấu trúc'
+    ],
+    rationale:'Choose A: the correct phrase for having a good relationship is “get along with”.',
+    viRationale:'Chọn A vì cụm đúng để diễn tả quan hệ hòa hợp là “get along with”.',
+    fullSentence:'He gets along well with his classmates.',
+    viSentence:'Cậu ấy hòa hợp rất tốt với các bạn cùng lớp.'
+  }
+];
+
+function escapeHtml(str){
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+function letter(i){ return ['A','B','C','D'][i] || ''; }
+
+function renderOptionLines(q, bank, selectedIndex){
+  return q.options.map((opt, i) => {
+    const stateClass = i === q.correct ? 'is-correct' : (selectedIndex === i && i !== q.correct ? 'is-wrong' : '');
+    const note = bank?.optionNotes?.[i] || opt;
+    return `<div class="ex-option ${stateClass}">
+      <div class="ex-note">${escapeHtml(note)}</div>
+    </div>`;
+  }).join('');
+}
+
+
+function playFeedbackSound(type){
+  try{
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    if(!window.__quizAudioCtx) window.__quizAudioCtx = new AudioCtx();
+    const ctx = window.__quizAudioCtx;
+    if(ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.connect(ctx.destination);
+
+    const tone = (freq, start, dur) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.05, start + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      osc.connect(g);
+      g.connect(gain);
+      osc.start(start);
+      osc.stop(start + dur + 0.02);
+    };
+
+    if(type === 'correct'){
+      tone(620, now, 0.12);
+      tone(880, now + 0.12, 0.16);
+    } else {
+      tone(320, now, 0.12);
+      tone(220, now + 0.11, 0.18);
+    }
+  }catch(e){}
+}
+
+const questions = [
+  { text: "We decided to _______ the picnic because of the heavy rain.", options: ["carry out", "call off", "bring up", "look after"], correct: 1, explanation: "call off = hủy bỏ (do mưa to nên hủy dã ngoại)." },
+  { text: "Parents should _______ a good example for their children.", options: ["do", "take", "set", "make"], correct: 2, explanation: "set a good example = nêu gương tốt. Đây là collocation phổ biến." },
+  { text: "Despite many difficulties, she tried to _______ an independent life.", options: ["lead", "live", "make", "do"], correct: 0, explanation: "lead an independent life = sống cuộc sống độc lập." },
+  { text: "I'm really _______ seeing my old friends again.", options: ["looking forward to", "looking after", "looking up", "looking for"], correct: 0, explanation: "look forward to + V-ing = mong chờ điều gì." },
+  { text: "Regular exercise can help you _______ weight.", options: ["lose", "loss", "lost", "losing"], correct: 0, explanation: "lose weight = giảm cân (collocation)." },
+  { text: "He decided to _______ of school and started working.", options: ["break out", "drop out", "run out", "come out"], correct: 1, explanation: "drop out of school = bỏ học giữa chừng." },
+  { text: "We've _______ milk. Could you buy some more?", options: ["run out of", "run away", "run into", "run over"], correct: 0, explanation: "run out of = hết, cạn kiệt (sữa)." },
+  { text: "She _______ a decision after careful thought.", options: ["did", "made", "took", "had"], correct: 1, explanation: "make a decision = đưa ra quyết định." },
+  { text: "You should always _______ precautions when traveling.", options: ["take", "make", "do", "get"], correct: 0, explanation: "take precautions = đề phòng, phòng ngừa." },
+  { text: "The new movie _______ a positive role in changing public opinion.", options: ["plays", "makes", "has", "does"], correct: 0, explanation: "play a role in = đóng một vai trò trong việc gì." },
+  { text: "I can't _______ his rude behavior any longer.", options: ["put up with", "get on with", "come up with", "face up to"], correct: 0, explanation: "put up with = chịu đựng." },
+  { text: "They had to _______ the meeting until next week.", options: ["call off", "put off", "take off", "turn off"], correct: 1, explanation: "put off = hoãn lại (cuộc họp)." },
+  { text: "She _______ a lot of weight during the pandemic.", options: ["lost", "gained", "dropped", "took"], correct: 1, explanation: "gain weight = tăng cân (collocation thường dùng)." },
+  { text: "He always _______ pride in his work.", options: ["takes", "makes", "does", "gives"], correct: 0, explanation: "take pride in = tự hào về." },
+  { text: "They finally _______ a relationship after years of friendship.", options: ["started", "began", "opened", "made"], correct: 0, explanation: "start a relationship with sb = bắt đầu mối quan hệ." },
+  { text: "If you don't know the word, you can _______ it _______ in a dictionary.", options: ["look / up", "look / after", "bring / up", "call / off"], correct: 0, explanation: "look up = tra cứu (từ điển)." },
+  { text: "The war _______ in 1939.", options: ["broke out", "broke up", "broke down", "broke into"], correct: 0, explanation: "break out = bùng nổ (chiến tranh, dịch bệnh)." },
+  { text: "Can you _______ me _______ with my homework?", options: ["help / out", "give / up", "turn / down", "get / along"], correct: 0, explanation: "help out = giúp đỡ (ai đó trong việc gì). (Thêm câu mở rộng nhưng phù hợp với ngữ cảnh thực tế)." },
+  { text: "She _______ her mind about studying abroad.", options: ["changed", "made", "did", "took"], correct: 0, explanation: "change one's mind = thay đổi quyết định." },
+  { text: "He was completely _______ a loss for words.", options: ["at", "in", "on", "of"], correct: 0, explanation: "at a loss = lúng túng, bối rối." },
+  { text: "Many students _______ deadlines because of poor planning.", options: ["meet", "miss", "take", "do"], correct: 1, explanation: "miss deadlines = lỡ / không kịp thời hạn." },
+  { text: "She always _______ an effort to help her friends.", options: ["makes", "does", "takes", "gives"], correct: 0, explanation: "make an effort = cố gắng, nỗ lực." },
+  { text: "Teenagers sometimes _______ into conflict with their parents.", options: ["get", "go", "come", "fall"], correct: 0, explanation: "get into conflict with = xảy ra mâu thuẫn với ai." },
+  { text: "You need to have _______ in yourself to succeed.", options: ["confidence", "trust", "belief", "reliance"], correct: 0, explanation: "have confidence in sb = tin tưởng vào ai đó (collocation)." },
+  { text: "He decided to follow in his father's _______ and become a doctor.", options: ["footsteps", "path", "way", "steps"], correct: 0, explanation: "follow in one's footsteps = nối nghiệp, tiếp bước." },
+  { text: "We should _______ a contribution to protecting the environment.", options: ["make", "do", "take", "give"], correct: 0, explanation: "make a contribution to = đóng góp cho." },
+  { text: "She _______ up three children all by herself.", options: ["brought", "grew", "raised", "looked"], correct: 0, explanation: "bring up = nuôi nấng, dạy dỗ con cái." },
+  { text: "The proposal was _______ down by the committee.", options: ["turned", "put", "called", "broken"], correct: 0, explanation: "turn down = từ chối (lời đề nghị)." },
+  { text: "I _______ across an old photo album while cleaning.", options: ["came", "went", "ran", "looked"], correct: 0, explanation: "come across = tình cờ gặp / bắt gặp." },
+  { text: "He _______ along well with his classmates.", options: ["gets", "goes", "comes", "does"], correct: 0, explanation: "get along with = hòa hợp với ai." }
+];
+
+const state = {
+  currentIndex: 0,
+  selected: new Array(questions.length).fill(null),
+  locked: new Array(questions.length).fill(false),
+  skipped: new Array(questions.length).fill(false),
+  completed: false,
+  questionTimeLeft: 25,
+  timerOn: true,
+  timerId: null
+};
+
+const $ = sel => document.querySelector(sel);
+const totalQuestions = questions.length;
+$('#totalQuestions').textContent = totalQuestions;
+
+function startTimer(){
+  if(state.timerId) clearInterval(state.timerId);
+  state.timerId = setInterval(()=>{
+    if(!state.timerOn || state.completed) return;
+    const qIndex = state.currentIndex;
+    if(state.locked[qIndex]) return;
+    if(state.questionTimeLeft > 0){
+      state.questionTimeLeft--;
+      updateTimer();
+      if(state.questionTimeLeft <= 0){
+        handleTimeUp();
+      }
+    }
+  },1000);
+}
+
+function resetQuestionTimer(){
+  state.questionTimeLeft = 25;
+  updateTimer();
+}
+
+function updateTimer(){
+  const inline = document.getElementById('timerInline');
+  if(inline) inline.textContent = `${String(state.questionTimeLeft).padStart(2,'0')}s`;
+  const chip = inline ? inline.closest('.timer-chip') : null;
+  if(chip){
+    chip.classList.toggle('is-off', !state.timerOn);
+    chip.classList.toggle('is-danger', state.timerOn && state.questionTimeLeft <= 5);
+  }
+}
+
+function handleTimeUp(){
+  const i = state.currentIndex;
+  if(state.completed || state.locked[i]) return;
+  state.skipped[i] = true;
+  state.locked[i] = true;
+  state.selected[i] = null;
+  updateStats();
+  renderNav();
+  renderQuestion();
+  setTimeout(()=>moveNextAfterAction(), 320);
+}
+
+function getScore(){
+  let correct = 0, wrong = 0, done = 0, skipped = 0;
+  questions.forEach((q, i) => {
+    if(state.skipped[i]) skipped++;
+    if(state.locked[i]){
+      done++;
+      if(state.selected[i] === q.correct) correct++;
+      else if(state.selected[i] !== null) wrong++;
+    }
+  });
+  return {correct, wrong, done, skipped};
+}
+
+function updateStats(){
+  const {correct, done, skipped} = getScore();
+  $('#scoreNow').textContent = correct;
+  $('#doneNow').textContent = done;
+  $('#remainNow').textContent = totalQuestions - done;
+  $('#completedText').textContent = `${done}/${totalQuestions}`;
+  $('#correctText').textContent = correct;
+  $('#skippedText').textContent = skipped;
+  $('#scoreDisplay') && ($('#scoreDisplay').textContent = correct);
+  $('#progressFill').style.width = `${(done/totalQuestions)*100}%`;
+  $('#currentNow').textContent = state.currentIndex + 1;
+  $('#timerModeText').textContent = state.timerOn ? 'ON' : 'OFF';
+  $('#toggleTimerBtn').textContent = state.timerOn ? 'Timer: ON' : 'Timer: OFF';
+  $('#statusText').textContent = state.completed ? 'Đã nộp bài' : 'Đang làm';
+}
+
+function renderNav(){
+  const nav = $('#questionNav');
+  nav.innerHTML = questions.map((q, i) => {
+    let cls = 'nav-dot';
+    if(i === state.currentIndex) cls += ' current';
+    if(state.skipped[i]) cls += ' skipped';
+    if(state.locked[i]){
+      cls += ' answered';
+      if(state.selected[i] === q.correct) cls += ' correct';
+      else if(state.selected[i] !== null) cls += ' incorrect';
+    }
+    return `<button class="${cls}" data-jump="${i}" type="button">${i+1}</button>`;
+  }).join('');
+
+  nav.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      state.currentIndex = Number(btn.dataset.jump);
+      if(!state.locked[state.currentIndex]) resetQuestionTimer();
+      renderQuestion();
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+}
+
+function buildFeedback(q, index){
+  if(!state.locked[index]) return '';
+  const bank = explanationBank[index] || {};
+  const isCorrect = state.selected[index] === q.correct;
+  const cls = isCorrect ? 'correct-box' : 'incorrect-box';
+  const title = isCorrect ? '✅ Chính xác' : '❌ Chưa đúng';
+  return `
+    <div class="feedback show ${cls}">
+      <h3>${title}</h3>
+      <div class="answer-chip">Đáp án đúng: ${letter(q.correct)}. ${q.options[q.correct]}</div>
+      <div class="explain-grid">
+        <div class="ex-block">
+          
+          <div class="ex-options">${renderOptionLines(q, bank, state.selected[index])}</div>
+        </div>
+        <div class="ex-block ex-rationale">
+          <div class="ex-title">Rationale</div>
+          <div><strong>Choose ${letter(q.correct)}:</strong> ${escapeHtml(bank.rationale || q.explanation)}</div>
+          <span class="vi">${escapeHtml(bank.viRationale || ('Chọn ' + letter(q.correct) + ' vì đây là đáp án đúng theo collocation / ngữ cảnh của câu.'))}</span>
+        </div>
+        <div class="ex-block ex-full">
+          <div class="ex-title">Full correct sentence</div>
+          <div>${escapeHtml(bank.fullSentence || q.text.replace('_______', q.options[q.correct]))}</div>
+          <span class="vi">${escapeHtml(bank.viSentence || '')}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderQuestion(){
+  if(state.completed) return;
+  const q = questions[state.currentIndex];
+  const mount = $('#quizMount');
+
+  mount.innerHTML = `
+    <div class="q-top">
+      <div>
+        <div class="q-topic">question ${state.currentIndex + 1} of ${totalQuestions}</div>
+        <div class="q-number">Câu ${state.currentIndex + 1}</div>
+      </div>
+      <div class="q-meta">
+        <span class="badge">Current score: <strong>${getScore().correct}</strong></span>
+        <span class="badge timer-chip ${!state.timerOn ? 'is-off' : (state.questionTimeLeft <= 5 ? 'is-danger' : '')}">Timer: <strong id="timerInline">${String(state.questionTimeLeft).padStart(2,'0')}s</strong></span>
+      </div>
+    </div>
+
+    <div class="qstem">${q.text}</div>
+
+    <div class="options">
+      ${q.options.map((opt, i) => {
+        let cls = 'option';
+        if(state.selected[state.currentIndex] === i) cls += ' selected';
+        if(state.locked[state.currentIndex]){
+          if(i === q.correct) cls += ' correct';
+          else if(state.selected[state.currentIndex] === i && i !== q.correct) cls += ' incorrect';
+        }
+        return `<button type="button" class="${cls}" data-option="${i}" ${state.locked[state.currentIndex] ? 'disabled' : ''}>
+          <span class="option-text">${opt}</span>
+        </button>`;
+      }).join('')}
+    </div>
+
+    ${buildFeedback(q, state.currentIndex)}
+
+    <div class="bottom-nav">
+      <button type="button" class="btn-ghost" id="prevBtn" ${state.currentIndex===0 ? 'disabled' : ''}>← Câu trước</button>
+      <button type="button" class="btn-secondary" id="skipBtn" ${state.locked[state.currentIndex] ? 'disabled' : ''}>Skip câu này</button>
+      <button type="button" class="btn-primary" id="checkBtn">${state.locked[state.currentIndex] ? (state.currentIndex===totalQuestions-1 ? 'Hoàn thành' : 'Câu tiếp') : 'Check đáp án'}</button>
+    </div>
+  `;
+
+  mount.querySelectorAll('[data-option]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      if(state.locked[state.currentIndex]) return;
+      state.selected[state.currentIndex] = Number(btn.dataset.option);
+      state.skipped[state.currentIndex] = false;
+      renderQuestion();
+    });
+  });
+
+  $('#prevBtn').addEventListener('click', ()=>{
+    if(state.currentIndex > 0){
+      state.currentIndex--;
+      if(!state.locked[state.currentIndex]) resetQuestionTimer();
+      renderQuestion();
+      renderNav();
+    }
+  });
+
+  $('#skipBtn').addEventListener('click', ()=>{
+    if(state.locked[state.currentIndex]) return;
+    state.skipped[state.currentIndex] = true;
+    state.locked[state.currentIndex] = true;
+    state.selected[state.currentIndex] = null;
+    moveNextAfterAction();
+  });
+
+  $('#checkBtn').addEventListener('click', ()=>{
+    if(!state.locked[state.currentIndex]){
+      if(state.selected[state.currentIndex] === null){
+        alert('Hãy chọn một đáp án trước khi check.');
+        return;
+      }
+      state.locked[state.currentIndex] = true;
+      state.skipped[state.currentIndex] = false;
+      playFeedbackSound(state.selected[state.currentIndex] === q.correct ? 'correct' : 'wrong');
+      updateStats();
+      renderQuestion();
+      renderNav();
+    } else {
+      moveNextAfterAction();
+    }
+  });
+
+  updateStats();
+  renderNav();
+}
+
+function moveNextAfterAction(){
+  updateStats();
+  renderNav();
+  if(state.currentIndex === totalQuestions - 1){
+    submitQuiz();
+    return;
+  }
+  state.currentIndex++;
+  resetQuestionTimer();
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function submitQuiz(){
+  state.completed = true;
+  updateStats();
+  $('#quizMount').style.display = 'none';
+  $('#reviewSection').classList.add('show');
+  renderReview();
+  window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+}
+
+function renderReview(){
+  const {correct, wrong, skipped} = getScore();
+  const percent = Math.round((correct / totalQuestions) * 100);
+  $('#finalCorrect').textContent = correct;
+  $('#finalWrong').textContent = wrong;
+  $('#finalSkipped').textContent = skipped;
+  $('#finalPercent').textContent = `${percent}%`;
+
+  $('#reviewList').innerHTML = questions.map((q, i) => {
+    let cls = 'review-item';
+    let yourAnswer = '—';
+    if(state.skipped[i]) cls += ' skipped';
+    else if(state.selected[i] === q.correct) cls += ' correct';
+    else cls += ' incorrect';
+
+    if(state.selected[i] !== null){
+      yourAnswer = `${letter(state.selected[i])}. ${q.options[state.selected[i]]}`;
+    } else if(state.skipped[i]) {
+      yourAnswer = 'Skipped';
+    }
+
+    const bank = explanationBank[i] || {};
+    return `
+      <article class="${cls}">
+        <div class="review-q">Q${i+1}. ${q.text}</div>
+        <div class="small">Your answer: <strong>${yourAnswer}</strong></div>
+        <div class="review-answer">
+          <div><strong>Correct answer:</strong> ${letter(q.correct)}. ${q.options[q.correct]}</div>
+          <div class="explain-grid" style="margin-top:10px">
+            <div class="ex-block">
+              
+              <div class="ex-options">${renderOptionLines(q, bank, state.selected[i])}</div>
+            </div>
+            <div class="ex-block ex-rationale">
+              <div class="ex-title">Rationale</div>
+              <div><strong>Choose ${letter(q.correct)}:</strong> ${escapeHtml(bank.rationale || q.explanation)}</div>
+              <span class="vi">${escapeHtml(bank.viRationale || '')}</span>
+            </div>
+            <div class="ex-block ex-full">
+              <div class="ex-title">Full correct sentence</div>
+              <div>${escapeHtml(bank.fullSentence || q.text.replace('_______', q.options[q.correct]))}</div>
+              <span class="vi">${escapeHtml(bank.viSentence || '')}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function resetQuiz(){
+  state.currentIndex = 0;
+  state.selected = new Array(questions.length).fill(null);
+  state.locked = new Array(questions.length).fill(false);
+  state.skipped = new Array(questions.length).fill(false);
+  state.completed = false;
+  resetQuestionTimer();
+  $('#quizMount').style.display = 'block';
+  $('#reviewSection').classList.remove('show');
+  renderQuestion();
+  renderNav();
+  updateStats();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+$('#submitTop').addEventListener('click', submitQuiz);
+$('#resetTop').addEventListener('click', resetQuiz);
+$('#toggleTimerBtn').addEventListener('click', ()=>{
+  state.timerOn = !state.timerOn;
+  updateStats();
+  updateTimer();
+});
+$('#backToQuizBtn').addEventListener('click', ()=>{
+  $('#reviewSection').classList.remove('show');
+  $('#quizMount').style.display = 'block';
+  state.completed = false;
+  updateStats();
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+updateStats();
+renderQuestion();
+resetQuestionTimer();
+renderNav();
+startTimer();
+</script>
+</body>
+</html>
+
+<style id='theme-patch-extra'>
+.stack > .card, .stack > main.card, .stack > section.card{border-radius:18px; margin-top:14px;}
+.stack > .hero + .card, .hero + .stack > .card{}
+</style>
